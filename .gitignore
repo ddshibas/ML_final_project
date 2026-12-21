@@ -1,0 +1,13 @@
+.venv/
+.venv312/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.ipynb_checkpoints/
+mlruns/
+mlflow.db
+.airflow/
+catboost_info/
+release/current/
+artifacts/models/

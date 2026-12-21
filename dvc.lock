@@ -1,0 +1,143 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m pipeline.prepare
+    deps:
+    - path: data/raw/default of credit card clients.xls
+      hash: md5
+      md5: 25a64500f543274fd6c9db905bfeb968
+      size: 5539328
+      isexec: true
+    - path: data/splits/test.csv
+      hash: md5
+      md5: 6dc04c1ca26962bd24850ed19bf048d8
+      size: 404363
+    - path: data/splits/train.csv
+      hash: md5
+      md5: f850b62ae00bdd32e203d7b140adc0a1
+      size: 1889365
+    - path: data/splits/validation.csv
+      hash: md5
+      md5: 2fe2482550d8f7fd757da3ba27911314
+      size: 405011
+    - path: pipeline/prepare.py
+      hash: md5
+      md5: 052e98b512a0b24b8605df630be7cd3a
+      size: 1008
+    - path: src/credit_risk/eda.py
+      hash: md5
+      md5: 1604fc9b21680240ac504de272184e47
+      size: 8529
+    - path: src/credit_risk/features.py
+      hash: md5
+      md5: c4b228196d39d4d727f2dccb2d9e0d18
+      size: 975
+    outs:
+    - path: artifacts/data_manifest.json
+      hash: md5
+      md5: 21879ccd43fc93916805325dbf64bd04
+      size: 419
+    - path: artifacts/eda_correlations.png
+      hash: md5
+      md5: 7b1a732cd286fdbe2c5c627a4269963c
+      size: 28079
+    - path: artifacts/eda_distributions.png
+      hash: md5
+      md5: 52a966f98ddc8334c6fb6d58fd674988
+      size: 24336
+    - path: artifacts/eda_report.md
+      hash: md5
+      md5: d1869af7004fde45f900ef4f603cbbfa
+      size: 3137
+    - path: artifacts/eda_summary.json
+      hash: md5
+      md5: 10084fbbea49224a3e5ab0a981d347fd
+      size: 2190
+    - path: artifacts/eda_target.png
+      hash: md5
+      md5: 330b8cee6e3c7c82257b84bcda2d4de6
+      size: 17067
+  evaluate:
+    cmd: python -m pipeline.evaluate
+    deps:
+    - path: data/splits/train.csv
+      hash: md5
+      md5: f850b62ae00bdd32e203d7b140adc0a1
+      size: 1889365
+    - path: data/splits/validation.csv
+      hash: md5
+      md5: 2fe2482550d8f7fd757da3ba27911314
+      size: 405011
+    - path: eval/eval_cases.jsonl
+      hash: md5
+      md5: cdcd2c068e379ff23994501b99f49282
+      size: 7722
+    - path: pipeline/evaluate.py
+      hash: md5
+      md5: 71cf0cb395dc97ae8f53b85138aba861
+      size: 104
+    - path: src/credit_risk/features.py
+      hash: md5
+      md5: c4b228196d39d4d727f2dccb2d9e0d18
+      size: 975
+    - path: src/credit_risk/modeling.py
+      hash: md5
+      md5: 83066a432e79dfbfefadc9d656c63ed1
+      size: 7992
+    outs:
+    - path: artifacts/evaluation_report.md
+      hash: md5
+      md5: 5e8ef52ad4cbc16b5b3e357774233373
+      size: 878
+    - path: artifacts/model_comparison.json
+      hash: md5
+      md5: 9283254f2b6479e549ad660f87d67083
+      size: 2066
+    - path: artifacts/models/candidate.joblib
+      hash: md5
+      md5: 64dfd70500c70a05fd803067a655181a
+      size: 159057
+  validate:
+    cmd: python -m pipeline.validate
+    deps:
+    - path: artifacts/model_comparison.json
+      hash: md5
+      md5: 9283254f2b6479e549ad660f87d67083
+      size: 2066
+    - path: pipeline/validate.py
+      hash: md5
+      md5: 591bfdcb70592d008261ac73f0bb3bb0
+      size: 1062
+    outs:
+    - path: artifacts/quality_gate.json
+      hash: md5
+      md5: 9f74d1acd87fade6fafd93d70908b657
+      size: 463
+    - path: artifacts/quality_gate.md
+      hash: md5
+      md5: 4a37e6f98f32bcd2b079e279be2b1b82
+      size: 135
+  publish:
+    cmd: python -m pipeline.publish
+    deps:
+    - path: artifacts/models/candidate.joblib
+      hash: md5
+      md5: 64dfd70500c70a05fd803067a655181a
+      size: 159057
+    - path: artifacts/quality_gate.json
+      hash: md5
+      md5: 9f74d1acd87fade6fafd93d70908b657
+      size: 463
+    - path: pipeline/publish.py
+      hash: md5
+      md5: 99d84b2236015e84d7dcc98f4385055f
+      size: 846
+    outs:
+    - path: release/current/model.joblib
+      hash: md5
+      md5: 64dfd70500c70a05fd803067a655181a
+      size: 159057
+    - path: release/current/version.json
+      hash: md5
+      md5: 79eace7d06aec0ffa9cb824147fc3eea
+      size: 451

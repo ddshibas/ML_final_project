@@ -1,0 +1,8 @@
+{
+  "model": "candidate-catboost",
+  "rows": 4500,
+  "roc_auc": 0.7857434303423739,
+  "pr_auc": 0.559900057156802,
+  "recall": 0.822289156626506,
+  "threshold": 0.35
+}

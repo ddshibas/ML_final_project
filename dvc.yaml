@@ -1,0 +1,48 @@
+stages:
+  prepare:
+    cmd: python -m pipeline.prepare
+    deps:
+      - pipeline/prepare.py
+      - src/credit_risk/eda.py
+      - src/credit_risk/features.py
+      - data/raw/default of credit card clients.xls
+      - data/splits/train.csv
+      - data/splits/validation.csv
+      - data/splits/test.csv
+    outs:
+      - artifacts/data_manifest.json
+      - artifacts/eda_report.md
+      - artifacts/eda_summary.json
+      - artifacts/eda_target.png
+      - artifacts/eda_distributions.png
+      - artifacts/eda_correlations.png
+  evaluate:
+    cmd: python -m pipeline.evaluate
+    deps:
+      - pipeline/evaluate.py
+      - src/credit_risk/modeling.py
+      - src/credit_risk/features.py
+      - data/splits/train.csv
+      - data/splits/validation.csv
+      - eval/eval_cases.jsonl
+    outs:
+      - artifacts/model_comparison.json
+      - artifacts/evaluation_report.md
+      - artifacts/models/candidate.joblib
+  validate:
+    cmd: python -m pipeline.validate
+    deps:
+      - pipeline/validate.py
+      - artifacts/model_comparison.json
+    outs:
+      - artifacts/quality_gate.json
+      - artifacts/quality_gate.md
+  publish:
+    cmd: python -m pipeline.publish
+    deps:
+      - pipeline/publish.py
+      - artifacts/models/candidate.joblib
+      - artifacts/quality_gate.json
+    outs:
+      - release/current/model.joblib
+      - release/current/version.json
