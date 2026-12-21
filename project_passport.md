@@ -23,7 +23,7 @@
 
 ## Запуск
 
-Команды установки, pipeline, Airflow, сервиса, Docker и тестов находятся в README. Pipeline состоит из `prepare`, `evaluate`, `validate`, `publish`. При отказе Quality Gate публикуемый артефакт не обновляется. Повторный запуск с теми же входами пересчитывает версии и не меняет исходные данные.
+Команды установки, pipeline, Airflow, сервиса, Docker и тестов находятся в README. Pipeline состоит из `prepare`, `evaluate`, `validate`, `publish`. При отказе Quality Gate публикуемый артефакт не обновляется. Повторный запуск с теми же входами даёт те же результаты; исходные данные не изменяются. При успешной публикации MLflow может создать новую версию модели.
 
 ## Версии и инструменты
 
@@ -33,8 +33,8 @@
 - Eval: `eval/eval_cases.jsonl`, версия v1, 16 случаев.
 - Baseline run в MLflow: `90b5d6bd1ec74fbcbd1159efb493c316`.
 - CatBoost run в MLflow: `9bf0625ab9604ef181ab76571896623a`.
-- Выбранная модель: `credit-default-model`, Registry version 3.
-- Версия API-модели: `candidate-catboost-v3`.
+- Выбранная модель: `credit-default-model`, Registry version 3. При повторном успешном запуске Airflow была создана следующая версия — Registry version 4. В сохранённых скриншотах API показана версия 3; версия 4 зафиксирована в artifacts/airflow_run.log
+- Версия API-модели: `candidate-catboost-v3`. 
 - Airflow DAG: `credit_default_pipeline`. Успешный запуск сохранён в `artifacts/airflow_run.log`.
 - Docker tag: `credit-risk:local`.
 
