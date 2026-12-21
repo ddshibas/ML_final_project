@@ -24,3 +24,24 @@
 ## Запуск
 
 Команды установки, pipeline, Airflow, сервиса, Docker и тестов находятся в README. Pipeline состоит из `prepare`, `evaluate`, `validate`, `publish`. При отказе Quality Gate публикуемый артефакт не обновляется. Повторный запуск с теми же входами пересчитывает версии и не меняет исходные данные.
+
+## Версии и инструменты
+
+- Вариант: Classic ML.
+- Python: 3.12.
+- Данные: UCI Default of Credit Card Clients, версия v1; хеши сплитов записаны в `artifacts/data_manifest.json`.
+- Eval: `eval/eval_cases.jsonl`, версия v1, 16 случаев.
+- Baseline run в MLflow: `90b5d6bd1ec74fbcbd1159efb493c316`.
+- CatBoost run в MLflow: `9bf0625ab9604ef181ab76571896623a`.
+- Выбранная модель: `credit-default-model`, Registry version 3.
+- Версия API-модели: `candidate-catboost-v3`.
+- Airflow DAG: `credit_default_pipeline`. Успешный запуск сохранён в `artifacts/airflow_run.log`.
+- Docker tag: `credit-risk:local`.
+
+## Проверка выпуска и сервиса
+
+Quality Gate пропускает модель при ROC-AUC не ниже 0.70 и Recall не ниже 0.60 при пороге 0.35. Пример блокировки версии с низким Recall можно запустить командой `python -m scripts.demo_quality_gate`.
+
+API проверен в Docker: `GET /health`, `GET /version` и `POST /predict` вернули успешные ответы. Скриншоты находятся в `artifacts/screenshots/`.
+
+В лог запроса попадают время, request_id, версия модели, длительность, результат и статус. Признаки клиента не сохраняются. Откат: выбрать нужный Git commit, выполнить `dvc repro`, затем проверить `/health`, `/version` и запрос `/predict`.
