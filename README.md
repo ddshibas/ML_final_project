@@ -4,7 +4,7 @@
 
 ## Что осуществлено:
 
-- датасет UCI Default of Credit Card Clients - [archive.ics.uci.edu/dataset/350/default+of+credit+card+clients?utm_source=chatgpt.com](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients?utm_source=chatgpt.com);
+- датасет UCI Default of Credit Card Clients - [страница датасета UCI](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients);
 - train, validation и test - 70/15/15;
 - Логрег как бейзлайн и CatBoost как кандидат;
 - сравнение моделей, MLflow и Quality Gate;
@@ -63,6 +63,7 @@ DAG `credit_default_pipeline` запускает те же четыре шага
 ```bash
 pip install 'apache-airflow==2.10.5' --constraint 'https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt'
 export AIRFLOW_HOME="$PWD/.airflow"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 airflow standalone
 ```
 

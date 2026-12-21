@@ -37,3 +37,9 @@ def test_invalid_request_is_rejected():
 
     with pytest.raises(ValidationError):
         PredictionRequest(features={'AGE': 35})
+
+
+def test_openapi_has_complete_prediction_example():
+    schema = create_app(FakePredictor()).openapi()
+    example = schema['components']['schemas']['PredictionRequest']['example']['features']
+    assert set(example) == set(FEATURE_COLUMNS)

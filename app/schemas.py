@@ -1,11 +1,36 @@
 from math import isfinite
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, ConfigDict, field_validator
 
 from src.credit_risk.features import FEATURE_COLUMNS
 
 
 class PredictionRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={'example': {'features': {
+        'LIMIT_BAL': 20000,
+        'SEX': 2,
+        'EDUCATION': 2,
+        'MARRIAGE': 1,
+        'AGE': 24,
+        'PAY_0': 2,
+        'PAY_2': 2,
+        'PAY_3': -1,
+        'PAY_4': -1,
+        'PAY_5': -2,
+        'PAY_6': -2,
+        'BILL_AMT1': 3913,
+        'BILL_AMT2': 3102,
+        'BILL_AMT3': 689,
+        'BILL_AMT4': 0,
+        'BILL_AMT5': 0,
+        'BILL_AMT6': 0,
+        'PAY_AMT1': 0,
+        'PAY_AMT2': 689,
+        'PAY_AMT3': 0,
+        'PAY_AMT4': 0,
+        'PAY_AMT5': 0,
+        'PAY_AMT6': 0
+    }}})
     features: dict[str, float]
 
     @field_validator('features')

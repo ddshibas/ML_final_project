@@ -1,0 +1,92 @@
+airflow dags test credit_default_pipeline 2026-12-21
+[2026-12-21T23:01:02.833+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.schemas
+[2026-12-21T23:01:02.833+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.tables
+[2026-12-21T23:01:02.834+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.types
+[2026-12-21T23:01:02.834+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.constraints
+[2026-12-21T23:01:02.834+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.defaults
+[2026-12-21T23:01:02.834+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.comments
+[2026-12-21T23:01:02.834+0300] {plugins.py:37} INFO - setup plugin alembic.ext.checkconstraint_byname
+[2026-12-21T23:01:02.923+0300] {dagbag.py:588} INFO - Filling up the DagBag from /Users/daryashibasova/Desktop/ML_final_project/dags
+[2026-12-21T23:01:02.933+0300] {dag.py:4435} INFO - dagrun id: credit_default_pipeline
+[2026-12-21T23:01:02.938+0300] {dag.py:4451} INFO - created dagrun <DagRun credit_default_pipeline @ 2026-12-21 00:00:00+00:00: manual__2026-12-21T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-21T23:01:02.948+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-21T23:01:02.948+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: credit_default_pipeline.prepare manual__2026-12-21T00:00:00+00:00 [scheduled]>
+[2026-12-21 23:01:02,970] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:02.970+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:02.971+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-21 23:01:02,986] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21T23:01:02.986+0300] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21 23:01:02,986] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.prepare']
+[2026-12-21T23:01:02.986+0300] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.prepare']
+[2026-12-21 23:01:02,996] {subprocess.py:99} INFO - Output:
+[2026-12-21T23:01:02.996+0300] {subprocess.py:99} INFO - Output:
+[2026-12-21 23:01:08,392] {subprocess.py:106} INFO - Matplotlib is building the font cache; this may take a moment.
+[2026-12-21T23:01:08.392+0300] {subprocess.py:106} INFO - Matplotlib is building the font cache; this may take a moment.
+[2026-12-21 23:01:14,187] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:14.187+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:14.192+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-21T23:01:14.192+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=credit_default_pipeline, task_id=prepare, run_id=manual__2026-12-21T00:00:00+00:00, execution_date=20261221T000000, start_date=, end_date=20261221T200114
+[2026-12-21T23:01:14.197+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-21T23:01:14.243+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-21T23:01:14.243+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: credit_default_pipeline.evaluate manual__2026-12-21T00:00:00+00:00 [scheduled]>
+[2026-12-21 23:01:14,250] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:14.250+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:14.251+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-21 23:01:14,251] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21T23:01:14.251+0300] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21 23:01:14,251] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.evaluate']
+[2026-12-21T23:01:14.251+0300] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.evaluate']
+[2026-12-21 23:01:14,256] {subprocess.py:99} INFO - Output:
+[2026-12-21T23:01:14.256+0300] {subprocess.py:99} INFO - Output:
+[2026-12-21 23:01:16,583] {subprocess.py:106} INFO - /Users/daryashibasova/Desktop/ML_final_project/.venv312/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+[2026-12-21T23:01:16.583+0300] {subprocess.py:106} INFO - /Users/daryashibasova/Desktop/ML_final_project/.venv312/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+[2026-12-21 23:01:16,583] {subprocess.py:106} INFO -   warnings.warn(depr_msg, FutureWarning)
+[2026-12-21T23:01:16.583+0300] {subprocess.py:106} INFO -   warnings.warn(depr_msg, FutureWarning)
+[2026-12-21 23:01:16,633] {subprocess.py:106} INFO - 2026/12/21 23:01:16 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+[2026-12-21T23:01:16.633+0300] {subprocess.py:106} INFO - 2026/12/21 23:01:16 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+[2026-12-21 23:01:20,962] {subprocess.py:106} INFO - 2026/12/21 23:01:20 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+[2026-12-21T23:01:20.962+0300] {subprocess.py:106} INFO - 2026/12/21 23:01:20 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+[2026-12-21 23:01:22,107] {subprocess.py:106} INFO - Registered model 'credit-default-model' already exists. Creating a new version of this model...
+[2026-12-21T23:01:22.107+0300] {subprocess.py:106} INFO - Registered model 'credit-default-model' already exists. Creating a new version of this model...
+[2026-12-21 23:01:22,112] {subprocess.py:106} INFO - Created version '4' of model 'credit-default-model'.
+[2026-12-21T23:01:22.112+0300] {subprocess.py:106} INFO - Created version '4' of model 'credit-default-model'.
+[2026-12-21 23:01:22,582] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:22.582+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:22.587+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-21T23:01:22.587+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=credit_default_pipeline, task_id=evaluate, run_id=manual__2026-12-21T00:00:00+00:00, execution_date=20261221T000000, start_date=, end_date=20261221T200122
+[2026-12-21T23:01:22.590+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-21T23:01:22.595+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-21T23:01:22.596+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: credit_default_pipeline.validate manual__2026-12-21T00:00:00+00:00 [scheduled]>
+[2026-12-21 23:01:22,601] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:22.601+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:22.601+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-21 23:01:22,602] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21T23:01:22.602+0300] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21 23:01:22,602] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.validate']
+[2026-12-21T23:01:22.602+0300] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.validate']
+[2026-12-21 23:01:22,606] {subprocess.py:99} INFO - Output:
+[2026-12-21T23:01:22.606+0300] {subprocess.py:99} INFO - Output:
+[2026-12-21 23:01:22,637] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:22.637+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:22.641+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-21T23:01:22.641+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=credit_default_pipeline, task_id=validate, run_id=manual__2026-12-21T00:00:00+00:00, execution_date=20261221T000000, start_date=, end_date=20261221T200122
+[2026-12-21T23:01:22.645+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
+[2026-12-21T23:01:22.648+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=publish map_index=-1
+[2026-12-21T23:01:22.648+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: credit_default_pipeline.publish manual__2026-12-21T00:00:00+00:00 [scheduled]>
+[2026-12-21 23:01:22,655] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:22.655+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='credit_default_pipeline' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T00:00:00+00:00'
+[2026-12-21T23:01:22.655+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-21 23:01:22,655] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21T23:01:22.655+0300] {subprocess.py:78} INFO - Tmp dir root location: /var/folders/_5/6rpd6q115lzbtfnx8fpj869r0000gn/T
+[2026-12-21 23:01:22,655] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.publish']
+[2026-12-21T23:01:22.655+0300] {subprocess.py:88} INFO - Running command: ['/bin/bash', '-c', 'python -m pipeline.publish']
+[2026-12-21 23:01:22,659] {subprocess.py:99} INFO - Output:
+[2026-12-21T23:01:22.659+0300] {subprocess.py:99} INFO - Output:
+[2026-12-21 23:01:22,698] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:22.698+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-21T23:01:22.703+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-21T23:01:22.703+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=credit_default_pipeline, task_id=publish, run_id=manual__2026-12-21T00:00:00+00:00, execution_date=20261221T000000, start_date=, end_date=20261221T200122
+[2026-12-21T23:01:22.706+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=publish map_index=-1
+[2026-12-21T23:01:22.707+0300] {dagrun.py:854} INFO - Marking run <DagRun credit_default_pipeline @ 2026-12-21 00:00:00+00:00: manual__2026-12-21T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-21T23:01:22.708+0300] {dagrun.py:905} INFO - DagRun Finished: dag_id=credit_default_pipeline, execution_date=2026-12-21 00:00:00+00:00, run_id=manual__2026-12-21T00:00:00+00:00, run_start_date=2026-12-21 00:00:00+00:00, run_end_date=2026-12-21 20:01:22.708063+00:00, run_duration=72082.708063, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-21 00:00:00+00:00, data_interval_end=2026-12-21 00:00:00+00:00, dag_hash=None
+((.venv312) ) daryashibasova@MacBook-Pro-Dara ML_final_project % 
